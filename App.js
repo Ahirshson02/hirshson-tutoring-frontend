@@ -45,9 +45,17 @@ function Home() {
   }, []);
 
   const track = (key) => (e) => { positions.current[key] = e.nativeEvent.layout.y; };
-  const goTo = useCallback((key) => {
-    scrollRef.current?.scrollTo({ y: Math.max((positions.current[key] || 0) - navHeight - 8, 0), animated: true });
-  }, [navHeight]);
+  const sectionRefs = useRef({});
+const ref = (key) => (el) => { sectionRefs.current[key] = el; };
+
+const goTo = useCallback((key) => {
+  const node = sectionRefs.current[key];
+  const inner = scrollRef.current?.getInnerViewRef?.() ?? scrollRef.current?.getInnerViewNode?.();
+  if (!node || !inner) return;
+  node.measureLayout(inner, (x, y) => {
+    scrollRef.current?.scrollTo({ y: Math.max(y - navHeight - 8, 0), animated: true });
+  }, () => {});
+}, [navHeight]);
   const goToAvailability = () => goTo('availability');
   
   const goToTop = useCallback(() => {
@@ -122,7 +130,8 @@ function Home() {
         </ImageBackground>
 
         {/* Services */}
-        <View onLayout={track('services')} style={[styles.section, { paddingHorizontal: pad }]}>
+        {/*<View onLayout={track('services')} style={[styles.section, { paddingHorizontal: pad }]}> */}
+        <View ref={ref('services')} style={[styles.section, { paddingHorizontal: pad }]}>
           <Text style={styles.h2}>How I can help</Text>
           <View style={styles.serviceRow}>
             {SUBJECTS.map((s) => (
@@ -136,7 +145,8 @@ function Home() {
 
 
         {/* Availability */}
-        <View onLayout={track('availability')} style={[styles.section, { paddingHorizontal: pad, backgroundColor: colors.mist }]}>
+        {/* <View onLayout={track('availability')} style={[styles.section, { paddingHorizontal: pad, backgroundColor: colors.mist }]}> */}
+        <View ref={ref('availability')} style={[styles.section, { paddingHorizontal: pad, backgroundColor: colors.mist }]}>
           <Text style={styles.h2}>Availability</Text>
           <View style={styles.availbilityRow}>
             <Text style={styles.sectionNote}>Choose a time to request a session.</Text>
@@ -178,7 +188,8 @@ function Home() {
 
 
         {/* About */}
-        <View onLayout={track('about')} style={[styles.aboutBand, { paddingHorizontal: pad }]}>
+        {/* <View onLayout={track('about')} style={[styles.aboutBand, { paddingHorizontal: pad }]}> */}
+        <View ref={ref('about')} style={[styles.aboutBand, { paddingHorizontal: pad }]}>
           <Text style={[styles.h2, { color: colors.white }]}>A little about me</Text>
           <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: wide ? 'center' : 'flex-start', gap: 40 }}>
             <Image source={require('./assets/adam-about.jpg')} style={styles.aboutPhoto} resizeMode="cover" accessibilityLabel="Portrait of Adam Hirshson" />
@@ -189,7 +200,8 @@ function Home() {
         </View>
         
         {/* FAQ */}
-      <View onLayout={track('faq')} style={[styles.section, { paddingHorizontal: pad, backgroundColor: colors.mist }]}>
+      {/* <View onLayout={track('faq')} style={[styles.section, { paddingHorizontal: pad, backgroundColor: colors.mist }]}> */}
+      <View ref={ref("faq")} style={[styles.section, { paddingHorizontal: pad, backgroundColor: colors.mist }]}>
         <Text style={styles.h2}>Frequently asked questions</Text>
         <View style={styles.faqList}>
           {faqItems.map((item, i) => {
@@ -214,6 +226,7 @@ function Home() {
 
         {/* Reviews */}
         {/* <View onLayout={track('reviews')} style={[styles.section, { paddingHorizontal: pad }]}>
+        <View ref={ref('reviews')} style={[styles.section, { paddingHorizontal : pad}]}>
           <Text style={styles.h2}>What parents &amp; students say</Text>
           <View style={[styles.reviewRow, { flexDirection: wide ? 'row' : 'column' }]}>
             {REVIEWS.map((r, i) => (
