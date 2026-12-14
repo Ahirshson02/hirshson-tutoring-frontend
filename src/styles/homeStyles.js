@@ -1,0 +1,62 @@
+import { StyleSheet } from 'react-native';
+import { colors, fonts } from '../theme';
+
+export default StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.paper },
+  hero: { backgroundColor: colors.slate, paddingBottom: 56, overflow: 'hidden' },
+  nav: { paddingTop: 24, paddingBottom: 16, justifyContent: 'space-between', gap: 12 },
+  brand: { fontFamily: fonts.display, fontSize: 26, fontWeight: '700', color: colors.white },
+  brandSub: { fontFamily: fonts.body, fontSize: 15, color: colors.mist },
+  navFixed: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10, backgroundColor: colors.slate },
+  navLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 24 },
+  navText: { fontFamily: fonts.body, fontSize: 22, fontWeight: '500', color: colors.white },
+  heroBody: { alignItems: 'center', paddingTop: 24 },
+  h1: { fontFamily: fonts.display, fontWeight: '700', color: colors.white },
+  lead: { fontFamily: fonts.body, fontSize: 24, lineHeight: 30, color: colors.mist, maxWidth: 480 },
+  freeAdvert: { fontFamily: fonts.body, fontSize: 24, lineHeight: 30, fontWeight: '700', color: colors.black, maxWidth: 480 },
+  cta: { backgroundColor: colors.sun, paddingHorizontal: 28, paddingVertical: 14, borderRadius: 999 },
+  ctaText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '700', color: colors.black },
+  heroPhotoWrap: { width: 320, height: 380, borderTopLeftRadius: 160, borderTopRightRadius: 160, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden', backgroundColor: colors.slateDeep },
+  heroPhoto: { width: '100%', height: '100%' },
+
+  section: { paddingVertical: 72, gap: 20 },
+  h2: { fontFamily: fonts.display, fontSize: 36, fontWeight: '700', color: colors.slateDeep },
+  sectionNote: { fontFamily: fonts.body, fontSize: 17, color: colors.slateDeep },
+  contactLink: { fontFamily: fonts.body, fontSize: 17, color: colors.slateDeep, textDecorationLine: 'underline' },
+  serviceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 20, marginTop: 8 },
+  availbilityRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 8 },
+  service: { flexGrow: 1, flexBasis: 220, maxWidth: 360, gap: 8, borderTopWidth: 3, borderTopColor: colors.sun, paddingTop: 14 },
+  serviceName: { fontFamily: fonts.display, fontSize: 22, fontWeight: '700', color: colors.slateDeep },
+  serviceBlurb: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: colors.slateDeep },
+
+  aboutBand: { backgroundColor: colors.slate, paddingVertical: 72, gap: 28 },
+  aboutPhoto: { width: 240, height: 300, borderRadius: 24 },
+  aboutText: { fontFamily: fonts.body, fontSize: 20, lineHeight: 28, color: colors.white },
+
+  reviewRow: { gap: 24, marginTop: 8 },
+  review: { flex: 1, gap: 14, backgroundColor: colors.white, padding: 28, borderRadius: 20 },
+  quoteMark: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.sun, alignItems: 'center', justifyContent: 'center' },
+  quoteGlyph: { fontFamily: fonts.display, fontSize: 32, color: colors.white, lineHeight: 40, marginTop: 6 },
+  reviewText: { fontFamily: fonts.body, fontSize: 17, lineHeight: 26, color: colors.slateDeep },
+  reviewAuthor: { fontFamily: fonts.body, fontSize: 15, fontWeight: '700', color: colors.slate },
+
+  dayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 8 },
+  dayCol: { flexGrow: 1, flexBasis: 130, gap: 10 },
+  dayName: { fontFamily: fonts.display, fontSize: 20, fontWeight: '700', color: colors.slateDeep, marginBottom: 2 },
+  slot: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.slate, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  slotHover: { backgroundColor: colors.slate },
+  slotTaken: { backgroundColor: 'transparent', borderColor: '#9FB5BB', borderStyle: 'dashed' },
+  slotText: { fontFamily: fonts.body, fontSize: 16, fontWeight: '500', color: colors.slateDeep },
+
+  faqList: { gap: 14, marginTop: 8, width: '100%', maxWidth: 1400, alignSelf: 'center' },
+  faqItem: { backgroundColor: colors.beige, borderRadius: 16, borderLeftWidth: 4, borderLeftColor: colors.sun, overflow: 'hidden' },
+  faqHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16, paddingHorizontal: 24, paddingVertical: 20 },
+  faqHeaderHover: { backgroundColor: colors.white },
+  faqQuestion: { flex: 1, fontFamily: fonts.display, fontSize: 20, fontWeight: '700', color: colors.slateDeep },
+  faqChevron: { fontSize: 22, color: colors.slate },
+  faqAnswer: { fontFamily: fonts.body, fontSize: 17, lineHeight: 26, color: colors.slateDeep, paddingHorizontal: 24, paddingBottom: 22 },
+
+  footer: { padding: 28, alignItems: 'center', backgroundColor: colors.slateDeep, gap: 8 },
+  footerText: { fontFamily: fonts.body, fontSize: 14, color: colors.mist },
+  footerLink: { fontFamily: fonts.body, fontSize: 14, color: colors.mist, textDecorationLine: 'underline' },
+});

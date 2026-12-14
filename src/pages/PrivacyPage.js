@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { linkProps } from './router';
-import { colors, fonts } from './src/theme'; // use the same import path as your home page
+import { linkProps } from '../navigation/router';
+import { colors, fonts } from '../theme'; // use the same import path as your home page
 
 const UPDATED = 'October 24, 2026';
 const CONTACT_EMAIL = (process.env.EXPO_PUBLIC_EMAIL) // replace

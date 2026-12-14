@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-// '/your-repo-name' if the site is at username.github.io/your-repo-name
-// '' if you use a user site (username.github.io) or a custom domain
 export const BASE = "";
 
 function currentPath() {
