@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, View, Text, TextInput, Pressable } from 'react-native';
 import styles from '../styles/speedDrillsStyles';
 
-const DURATION = 30; // seconds
+const TARGET = 10; // correct answers needed to finish
 const MIN = 1;
 const MAX = 12;
 
@@ -69,6 +69,15 @@ function parseAnswer(raw) {
   return /^-?\d+$/.test(t) ? Number(t) : null;
 }
 
+// 12.34s -> "12.3 seconds", 75.2s -> "1:15.2"
+function formatTime(ms) {
+  const total = ms / 1000;
+  if (total < 60) return `${total.toFixed(1)} seconds`;
+  const m = Math.floor(total / 60);
+  const sec = (total - m * 60).toFixed(1).padStart(4, '0');
+  return `${m}:${sec}`;
+}
+
 /* ---------- Small UI pieces ---------- */
 
 function Chip({ label, selected, optional, onPress }) {
@@ -99,26 +108,18 @@ export default function SpeedDrills() {
   const [input, setInput] = useState('');
   const [score, setScore] = useState(0);
   const [attempts, setAttempts] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(DURATION);
+  const [elapsed, setElapsed] = useState(0); // live stopwatch, ms
+  const [finalMs, setFinalMs] = useState(0); // locked-in result, ms
   const [wrong, setWrong] = useState(false);
 
   const inputRef = useRef(null);
-  const endTime = useRef(0);
+  const startTime = useRef(0);
   const wrongTimer = useRef(null);
 
-  // Countdown: derive the time left from a fixed end time so it can't drift
+  // Stopwatch: derive elapsed time from a fixed start time so it can't drift
   useEffect(() => {
     if (phase !== 'running') return undefined;
-    const id = setInterval(() => {
-      const left = Math.ceil((endTime.current - Date.now()) / 1000);
-      if (left <= 0) {
-        clearInterval(id);
-        setTimeLeft(0);
-        setPhase('done');
-      } else {
-        setTimeLeft(left);
-      }
-    }, 100);
+    const id = setInterval(() => setElapsed(Date.now() - startTime.current), 100);
     return () => clearInterval(id);
   }, [phase]);
 
@@ -137,9 +138,10 @@ export default function SpeedDrills() {
     setAttempts(0);
     setInput('');
     setWrong(false);
-    setTimeLeft(DURATION);
+    setElapsed(0);
+    setFinalMs(0);
     setProblem(generateProblem(selected, negatives)); // generated on demand, one at a time
-    endTime.current = Date.now() + DURATION * 1000;
+    startTime.current = Date.now();
     setPhase('running');
   };
 
@@ -151,8 +153,14 @@ export default function SpeedDrills() {
   };
 
   const nextProblem = () => {
-    setScore((s) => s + 1);
+    const newScore = score + 1;
+    setScore(newScore);
     setInput('');
+    if (newScore >= TARGET) {
+      setFinalMs(Date.now() - startTime.current); // stop the clock on the exact answer
+      setPhase('done');
+      return;
+    }
     setProblem(generateProblem(selected, negatives));
   };
 
@@ -189,7 +197,7 @@ export default function SpeedDrills() {
                 <Chip label="Include negatives" optional selected={negatives} onPress={() => setNegatives((v) => !v)} />
               </View>
               <Text style={styles.note}>
-                Numbers run from {MIN} to {MAX}. You get {DURATION} seconds to solve as many as you can.
+                Numbers run from {MIN} to {MAX}. Get {TARGET} correct as fast as you can. The clock starts when you press Start.
                 Type your answer and press Enter to check it. A wrong answer clears the field so you can try again.
               </Text>
               <Pressable
@@ -206,8 +214,8 @@ export default function SpeedDrills() {
           {phase === 'running' && problem && (
             <>
               <View style={styles.statusRow}>
-                <Text style={styles.status}>Solved: {score}</Text>
-                <Text style={[styles.timer, timeLeft <= 5 && styles.timerLow]}>{timeLeft}s</Text>
+                <Text style={styles.status}>Solved: {score} / {TARGET}</Text>
+                {/* <Text style={styles.timer}>{(elapsed / 1000).toFixed(1)}s</Text> */}
               </View>
               <Text style={styles.problem} accessibilityLiveRegion="polite">{problem.text}</Text>
               <TextInput
@@ -239,7 +247,7 @@ export default function SpeedDrills() {
           {phase === 'done' && (
             <>
               <Text style={styles.resultText}>
-                You completed {score} {score === 1 ? 'problem' : 'problems'} in {DURATION} seconds!
+                You got {TARGET} correct in {formatTime(finalMs)}!
               </Text>
               <Text style={styles.note}>
                 Accuracy: {attempts === 0 ? 0 : Math.round((score / attempts) * 100)}%

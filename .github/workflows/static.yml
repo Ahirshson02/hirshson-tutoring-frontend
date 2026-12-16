@@ -25,10 +25,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:web
+
         env:
           EXPO_PUBLIC_API_URL: ${{ secrets.API_URL }}
           EXPO_PUBLIC_EMAIL: ${{secrets.EMAIL}}
           EXPO_PUBLIC_PHONE: ${{secrets.PHONE}}
+      - name: SPA fallback pages for GitHub Pages
+        run: |
+          cp dist/index.html dist/404.html
+          for route in privacy speed-drills; do
+            mkdir -p dist/$route
+            cp dist/index.html dist/$route/index.html
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
